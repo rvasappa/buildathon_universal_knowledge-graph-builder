@@ -1,0 +1,13 @@
+[phases.setup]
+nixPkgs = ["nodejs-18_x"]
+
+[phases.build]
+cmds = [
+    "cd backend && npm install",
+    "cd ../frontend && npm install && npm run build",
+    "mkdir -p backend/frontend",
+    "cp -r frontend/build backend/frontend/"
+]
+
+[start]
+cmd = "cd backend && npm start"
