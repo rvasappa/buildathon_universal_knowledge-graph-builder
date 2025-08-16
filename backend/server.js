@@ -50,6 +50,22 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', message: 'Knowledge Graph Builder API is running' });
 });
 
+// Serve static files from React build in production
+if (process.env.NODE_ENV === 'production') {
+  // Try both possible locations for the build folder
+  const buildPath1 = path.join(__dirname, 'frontend/build');
+  const buildPath2 = path.join(__dirname, '../frontend/build');
+  const fs = require('fs');
+  
+  let buildPath = fs.existsSync(buildPath1) ? buildPath1 : buildPath2;
+  
+  app.use(express.static(buildPath));
+  
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(buildPath, 'index.html'));
+  });
+}
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });

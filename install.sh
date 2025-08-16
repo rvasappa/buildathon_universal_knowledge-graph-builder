@@ -62,7 +62,7 @@ MONGODB_URI=mongodb+srv://raghuram002:popquiz30@cluster0.3is06x1.mongodb.net/?re
 NEO4J_URI=neo4j://localhost:7687
 NEO4J_USER=neo4j
 NEO4J_PASSWORD=password123
-ANTHROPIC_API_KEY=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
+ANTHROPIC_API_KEY=YOUR_ANTHROPIC_API_KEY_HERE
 PORT=5000
 EOL
     echo "✅ Created .env file with defaults"

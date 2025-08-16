@@ -43,3 +43,6 @@ neo4j_logs/
 # Misc
 *.pem
 .cache/
+# Environment variables
+.env
+.env.local
