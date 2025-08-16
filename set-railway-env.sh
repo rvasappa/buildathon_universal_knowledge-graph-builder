@@ -6,7 +6,8 @@ echo "Setting Railway environment variables..."
 sleep 10
 
 # Set environment variables
-railway variables --set "ANTHROPIC_API_KEY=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" \
+# Replace YOUR_ANTHROPIC_API_KEY_HERE with your actual key
+railway variables --set "ANTHROPIC_API_KEY=YOUR_ANTHROPIC_API_KEY_HERE" \
   --set "MONGODB_URI=mongodb+srv://raghuram002:popquiz30@cluster0.3is06x1.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0" \
   --set "NEO4J_URI=neo4j://localhost:7687" \
   --set "NEO4J_USER=neo4j" \

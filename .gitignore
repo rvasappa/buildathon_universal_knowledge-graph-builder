@@ -46,3 +46,4 @@ neo4j_logs/
 # Environment variables
 .env
 .env.local
+RAILWAY_SETUP_SECURE.md
