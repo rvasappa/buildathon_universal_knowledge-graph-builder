@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  neo4j:
+    image: neo4j:latest
+    container_name: knowledge-graph-neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/password123
+      - NEO4J_apoc_export_file_enabled=true
+      - NEO4J_apoc_import_file_enabled=true
+      - NEO4J_apoc_import_file_use__neo4j__config=true
+      - NEO4J_PLUGINS=["apoc"]
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+
+  backend:
+    build: ./backend
+    container_name: knowledge-graph-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - MONGODB_URI=mongodb+srv://raghuram002:popquiz30@cluster0.3is06x1.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+      - NEO4J_URI=neo4j://neo4j:7687
+      - NEO4J_USER=neo4j
+      - NEO4J_PASSWORD=password123
+      - ANTHROPIC_API_KEY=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
+    depends_on:
+      - neo4j
+    volumes:
+      - ./backend/uploads:/app/uploads
+
+  frontend:
+    build: ./frontend
+    container_name: knowledge-graph-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:5000
+    depends_on:
+      - backend
+
+volumes:
+  neo4j_data:
+  neo4j_logs:
